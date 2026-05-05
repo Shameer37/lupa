@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rageval"
+version = "0.1.0"
+description = "Framework-agnostic RAG evaluation library"
+requires-python = ">=3.10"
+dependencies = [
+    "sentence-transformers==2.7.0",
+    "torch==2.3.0",
+    "transformers==4.41.0",
+    "bert-score==0.3.13",
+    "numpy==1.26.4",
+    "rich==13.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.2.0",
+    "pytest-cov==5.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rageval*"]

@@ -24,14 +24,21 @@ with tradeoffs and ask which I prefer.
 ---
 
 ## How we work
-- Read SPEC.md fully before starting any session
+- Read SPEC.md and docs/decisions.md fully before starting any session
 - Build one file at a time
 - Show me the complete file after writing it
 - Wait for my confirmation before moving to the next file
 - Add a comment block at the top of each non-trivial file explaining
   what it does and any decisions made in it
 - Write tests alongside implementation, not after
-- Commit after each working component with conventional commit format
+- After I confirm a file looks good:
+  1. Add the ADR entry to docs/decisions.md if a decision was made
+  2. Run: git add <confirmed file> docs/decisions.md
+  3. Run: git commit -m "feat/test/fix: <descriptive message>"
+  4. Then and only then move to the next step
+- Never commit a file I have not explicitly confirmed
+- Never batch multiple files into one commit
+- One confirmed file = one commit
 
 ---
 
@@ -103,6 +110,13 @@ Week 1 — build in this exact order:
 9. tests/test_metrics.py
 
 Do not start Week 2 files until I say so.
+
+---
+
+## Decision log
+After every architectural decision, append it to docs/decisions.md
+in the ADR format already established there. Do not ask whether to
+log it — always log it.
 
 ---
 

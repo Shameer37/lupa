@@ -33,3 +33,6 @@ Thumbs.db
 # Env variables
 .env
 .env.local
+
+# Test scripts
+scratch/
